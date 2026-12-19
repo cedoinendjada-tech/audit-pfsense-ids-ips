@@ -1,0 +1,63 @@
+001 VMware routerPFS settings: 2GB RAM, 2 CPU, 20GB, 4 LAN segments + NAT adapter 5 (ch1 lab)
+002 Suricata Alerts LAN instance 2100498 23:41:09 (C15 after) -- placed out of order by user
+003 FTP01 nmcli up Connexion filaire 2, ip -br a 10.0.2.20, ping 10.0.2.1 OK (lab)
+004 pfSense dashboard 2.8.1-RELEASE latest version, admin@10.0.2.20 (lab)
+005 dashboard: 16% of 1991MiB, disk 13% of 18G, interfaces WAN/LAN/OPT1/OPT2/OPT3 IPs (lab)
+006 Interface assignments em0..em4 WAN LAN DMZ SERVEURS INTERNET (lab)
+007 WAN rules before: Pass TCP WEB_DMZ 443 "Config B- WAN vers web DMZ 443 uniquement" + deny-all (C6 before)
+008 LAN rules before: anti-lockout, default allow IPv4 8/123MiB, IPv6 (C1 C2 C5 before)
+009 DMZ rules before: ICMP test, ..., Config A DMZ vers LAN (C4 C8 before)
+010 SERVEURS rules (Config B - Serveurs vers DMZ/LAN bloque)
+011 duplicate SERVEURS
+012 Floating: no rules
+013 INTERNET rules: none (default deny)
+014 NAT Port Forward: empty
+015 Aliases IP before: DB_SRV 10.0.3.20, NET_DMZ, NET_LAN, NET_SRV, WEB_DMZ 10.0.1.10, WIN_SRV 10.0.3.10, no descriptions (C7 C8)
+016 Aliases Ports before: WEB_PORTS 80,443,22 (C7)
+017 Outbound NAT before: automatic, sources 127/8 ::1 192.168.10/24 10.0.2/24 10.0.1/24 10.0.3/24, ISAKMP (C3 before)
+018 Kali nmcli 192.168.10.10 routes, ip route, ping 192.168.10.1 100% loss, wg0 down (lab)
+019 Test31 avant Kali nmap 192.168.10.1 filtered; 10.0.1.10 22/80 filtered 443 closed; 10.0.2.20/10.0.3.20 filtered
+020 Test31 avant Kali nmap 192.168.18.137 filtered
+021 Test31 avant FTP01 nc 10.0.1.10 80/22/21 succeeded, ping 8.8.8.8 OK (C1 before)
+022 Logs: deny-all WAN (NTP 123 from 192.168.10.40, ICMP Kali), INTERNET link-local 169.254 137, DMZ deny-all 10.0.1.10->192.168.18.2:53 & 137 (C12 noise, DMZ blocked)
+023 Logs: SERVEURS Default deny 137/138 Dec 5, INTERNET default deny DHCP/ICMP, link-local (C9 refuted, C12)
+024 Logs: DMZ -> 192.168.10.10:4444 blocked Dec 16 23:10 (reverse shell blocked)
+025 Logs filter 10.0.1.10->10.0.2.20:22 Config A - DMZ vers LAN bloque (Dec4, Dec16)
+026 System timezone Africa/Casablanca, timeserver 2.pfsense.pool.ntp.org (C11)
+027 Alias Ports after: PORTS_INTERNET 53,80,443 (correction)
+028 Aliases IP after: ADMIN_PC, RFC1918 (correction)
+029 LAN rules after (interim, dest This Firewall self) Deny-all LAN (C1 after)
+030 DMZ rules after: ICMP removed, Config B naming (C4 C8 after)
+031 Test31 avant FTP01 ping Kali OK, nc 10.0.1.1/10.0.3.1/192.168.10.1:443 succeeded (C2 before)
+032 Test31 avant Metasploitable: ping 10.0.1.1 OK (C4), 10.0.1.1:443 timeout, 10.0.2.20:22 timeout, ping 8.8.8.8 100%, 192.168.10.10:4444 timeout
+033 Kali nc -lvnp 4444 listener nothing received
+034 Outbound NAT manual 12 mappings (C3 before detail)
+035 Outbound NAT manual after: 2 mappings (C3 after)
+036 FTP01 ping 8.8.8.8 100% after (ICMP blocked by Deny-all LAN)
+037 Suricata WAN alerts test 32 (3 signatures)
+038 Suricata WAN alert sqlmap 22:36:44 (C14 before)
+039 Suricata Blocks empty (C14 before)
+040 Suricata Logs Mgmt after (C17 after)
+041 System logs settings general (C17)
+042 Suricata LAN alerts 2100498 with suppress icon (faux positif)
+043 Test31 apres FTP01 nslookup OK, nc 80/443 OK, 22 timed out, IPv6 unreachable
+044 Test31 apres Metasploitable route, ping 8.8.8.8 100%, ping 10.0.1.1 100% (C4 after)
+045 Test31 apres Kali nmap 10.0.1.10: 22 filtered 80 open 443 filtered (C6 after)
+046 Test31 apres Kali nmap 192.168.10.1 and 10.0.2.20 all filtered
+047 C2 after: nc 10.0.2.1:443 OK, others timed out
+048 Suricata WAN interface page with offloading warning banner (C13 before)
+049 System Advanced Networking offload disabled 3 boxes (C13 after)
+050 Suricata Interfaces WAN started, blocking DISABLED (IDS)
+051 Suricata Updates ET Open MD5 success (controle 4)
+052 Test32 Kali curl 200 x2 + nmap -sV http-title Apache 2.2.8
+053 Test33 Blocks 192.168.10.10 22:48:03 sqlmap
+054 Test33 Alerts WAN 22:48:03 & 22:36:44 sqlmap
+055 C15 before FTP01 wget sqlmap requete envoyee
+056 C15 before WAN alerts: nothing new from 10.0.2.20 (last 22:48:03)
+057 Suricata Interfaces WAN Legacy + LAN IDS (C15 after)
+058 Suricata Logs Mgmt before: auto log mgmt off, 14 days (C17 before)
+059 System logs rotation 512000 / 7 / no remote (C17 before)
+060 Suricata Logs Mgmt before part 2: http 7d tls 14d (C17 before)
+061 Suppress list before: global + targeted (faux positif before)
+062 Suricata interfaces WAN legacy + LAN IDS (dup of 057)
+063 Suppress list after: targeted only (faux positif after)
